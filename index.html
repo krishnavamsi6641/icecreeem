@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Little Churn – Small-batch ice cream</title>
+  <meta name="description" content="Small-batch ice cream and sorbet made every morning. See today's flavors and order a tub for pickup.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top">Little Churn</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav">
+      <a href="#flavors">Flavors</a>
+      <a href="#prices">Prices</a>
+      <a class="btn btn-small" href="#order">Order a tub</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <h1>Churned this morning. Scooped this afternoon.</h1>
+        <p class="lead">Small-batch ice cream and sorbet, made every day with local milk and real fruit.</p>
+        <a class="btn" href="#flavors">See today's flavors</a>
+        <a class="btn btn-ghost" href="#order">Order a tub</a>
+      </div>
+      <svg class="cone" viewBox="0 0 200 280" role="img" aria-label="Three-scoop ice cream cone">
+        <path d="M55 150h90L100 270z" fill="#e0a458"/>
+        <path d="M70 165l30 85M100 155v105M130 165l-30 85M62 190h76M75 222h50" stroke="#b97d33" stroke-width="3" fill="none"/>
+        <circle cx="100" cy="132" r="48" fill="#9fd17a"/>
+        <circle cx="100" cy="86" r="48" fill="#f7a8c0"/>
+        <circle cx="100" cy="42" r="40" fill="#8a5a3c"/>
+        <circle cx="100" cy="0" r="0" fill="none"/>
+        <circle cx="100" cy="6" r="8" fill="#c2185b"/>
+      </svg>
+    </section>
+
+    <section class="section" id="flavors">
+      <h2>Today's flavors</h2>
+      <div class="tabs" role="tablist" aria-label="Flavor types">
+        <button role="tab" aria-selected="true" data-cat="all">All</button>
+        <button role="tab" aria-selected="false" data-cat="creamy">Creamy</button>
+        <button role="tab" aria-selected="false" data-cat="fruity">Fruity</button>
+        <button role="tab" aria-selected="false" data-cat="dairyfree">Dairy-free</button>
+      </div>
+      <ul class="flavors" id="flavor-list"></ul>
+    </section>
+
+    <section class="section section-tint" id="prices">
+      <h2>Prices</h2>
+      <dl class="prices">
+        <div><dt>Kids mini cup</dt><dd>$2.00</dd></div>
+        <div><dt>One scoop</dt><dd>$3.50</dd></div>
+        <div><dt>Two scoops</dt><dd>$6.00</dd></div>
+        <div><dt>Sundae</dt><dd>$8.00</dd></div>
+        <div><dt>Pint</dt><dd>$9.00</dd></div>
+        <div><dt>Quart</dt><dd>$15.00</dd></div>
+      </dl>
+      <p>Open daily 11 am to 10 pm in summer, 11 am to 8 pm from November to March. 5 Harbor Street.</p>
+    </section>
+
+    <section class="section" id="order">
+      <h2>Order a tub for pickup</h2>
+      <p class="section-lead">Choose a flavor and size. We'll confirm by email and pack it fresh on the day.</p>
+      <form id="order-form" novalidate>
+        <label>Name <input type="text" name="name" autocomplete="name" required><span class="error" aria-live="polite"></span></label>
+        <label>Email <input type="email" name="email" autocomplete="email" required><span class="error" aria-live="polite"></span></label>
+        <div class="row">
+          <label>Flavor <select name="flavor"></select></label>
+          <label>Size <select name="size"><option value="Pint ($9)">Pint ($9)</option><option value="Quart ($15)">Quart ($15)</option></select></label>
+          <label>Pickup date <input type="date" name="date" required><span class="error" aria-live="polite"></span></label>
+        </div>
+        <button class="btn" type="submit">Send order</button>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Little Churn</p>
+    <p>5 Harbor Street &middot; <a href="mailto:hello@example.com">hello@example.com</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="chatbot.js"></script>
+</body>
+</html>
